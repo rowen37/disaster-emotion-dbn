@@ -6,6 +6,7 @@ emotion classification (fear / neutral / sad / surprise / angry / happy).
 The best checkpoint by validation macro-F1 is saved for batch prediction.
 """
 import json
+import os
 import torch
 import random
 import numpy as np
@@ -16,10 +17,8 @@ from sklearn.metrics import accuracy_score, precision_score, recall_score, f1_sc
 from tqdm import tqdm
 import wandb
 
-MODEL_PATH = "/Users/rogerbqw/Downloads/毕设数据/Thesis-ZJU/span_extract/resource/chinese-roberta-wwm-ext"
-TRAIN_PATH = "/Users/rogerbqw/Downloads/毕设数据/Thesis-ZJU/SA_NER/smp2020_data/usual_train.txt"
-VAL_PATH = "/Users/rogerbqw/Downloads/毕设数据/Thesis-ZJU/SA_NER/smp2020_data/usual_eval_labeled.txt"
-SAVE_PATH = "checkpoints/best_cls_1.pt"
+from config import MODEL_PATH, MODEL_WEIGHT, TRAIN_PATH, VAL_PATH
+SAVE_PATH = MODEL_WEIGHT
 os.makedirs(os.path.dirname(SAVE_PATH) or ".", exist_ok=True)
 
 MAX_LEN = 64

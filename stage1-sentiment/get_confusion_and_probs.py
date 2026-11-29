@@ -3,8 +3,8 @@ Stage 1 - Weibo emotion classification: validation diagnostics.
 
 Runs the fine-tuned classifier over the SMP2020 validation split and
 produces (1) the confusion matrix heatmap and (2) per-example probability
-bar charts for the first N posts. The aggregate metrics live in
-eval_metrics.json next to this file.
+bar charts for the first N posts. Figures are written to this stage's
+output/ directory.
 """
 import json
 import torch
@@ -20,9 +20,10 @@ import seaborn as sns
 plt.rcParams['font.sans-serif'] = ['Arial Unicode MS']   # CJK-capable font on macOS
 plt.rcParams['axes.unicode_minus'] = False
 
-MODEL_PATH = "/Users/rogerbqw/Downloads/毕设数据/Thesis-ZJU/span_extract/resource/chinese-roberta-wwm-ext"
-VAL_PATH = "/Users/rogerbqw/Downloads/毕设数据/Thesis-ZJU/SA_NER/smp2020_data/usual_eval_labeled.txt"
-SAVE_PATH = "/Users/rogerbqw/Downloads/毕设数据/Thesis-ZJU/SA_NER/checkpoints/best_cls_1.pt"
+from config import ROOT, MODEL_PATH, MODEL_WEIGHT, VAL_PATH
+SAVE_PATH = MODEL_WEIGHT
+OUTPUT_DIR = ROOT / "output"
+OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
 MAX_LEN = 64
 BATCH_SIZE = 16
@@ -113,7 +114,7 @@ plt.xlabel('Predicted Label')
 plt.ylabel('True Label')
 plt.title('Confusion Matrix for Emotion Classification')
 plt.tight_layout()
-plt.savefig('confusion_matrix.png', dpi=300)
+plt.savefig(OUTPUT_DIR / 'confusion_matrix.png', dpi=300)
 plt.show()
 print("混淆矩阵已保存为 confusion_matrix.png")
 
@@ -136,7 +137,7 @@ for i in range(min(num_examples, len(all_texts))):
     plt.title(f'Example {i+1}\nTrue: {true_label} | Pred: {pred_label}\nText: {text[:50]}...')
     plt.xticks(rotation=45)
     plt.tight_layout()
-    plt.savefig(f'prob_distribution_example_{i+1}.png', dpi=300)
+    plt.savefig(OUTPUT_DIR / f'prob_distribution_example_{i+1}.png', dpi=300)
     plt.show()
 
 print("概率分布图已保存为 prob_distribution_example_*.png")

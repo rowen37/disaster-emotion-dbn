@@ -1,47 +1,46 @@
-# Python
+# Python environments and caches
 __pycache__/
-*.pyc
+*.py[cod]
 .venv*/
+node_modules/
 wandb/
+.pytest_cache/
 
-# model artifacts & data (not redistributed)
+# Private training data, post text, pretrained resources and weights
+data/
+data_stage2/
+inputs/
+data_input/
+smp2020_data/
+resource/
 checkpoints/
 *.pt
 *.pth
-resource/
-smp2020_data/
-data_input/
-span_output_new/
-inputs/
-data/
-data_stage2/
+*.rds
+*.tif
+*.tiff
 
-# R
+# Generated predictions, diagnostics and artifacts
+output/
+outputs/
+output.csv/
+span_output_new/
+*.log
+*.inspect.ndjson
 .Rhistory
 .RData
 .RDataTmp
 .Rproj.user/
 renv/
-*.rds
 
-# outputs
-output/
-*.log
-
-# OS
-.DS_Store
-
-# compiled Stan model binaries (any versioned folder)
+# Compiled Stan executables
 **/stan/dbn_core
 **/stan/dbn_moderator
 **/stan/dbn_context_moderation
 
-# heavy data / intermediates not redistributed (exceed GitHub 100MB file limit)
-*.tif
-output.csv/
-behavior_span_rows.csv
-*.inspect.ndjson
-
-# junk
-node_modules
+# Local configuration and editor files
+.env
+.DS_Store
 .~*
+/.quarto/
+**/*.quarto_ipynb

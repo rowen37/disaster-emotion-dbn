@@ -7,7 +7,6 @@ only ``EMO`` and ``EMO_probs`` and replaces those columns when rerun.
 
 import argparse
 import json
-import os
 from pathlib import Path
 
 import pandas as pd
@@ -19,8 +18,7 @@ from transformers import BertForSequenceClassification, BertTokenizer
 
 ROOT = Path(__file__).resolve().parent
 DEFAULT_OUTPUT = ROOT.parent / "data"
-MODEL_PATH = os.environ.get("STAGE1_MODEL", "/Users/rogerbqw/Downloads/毕设数据/Thesis-ZJU/span_extract/resource/chinese-roberta-wwm-ext")
-MODEL_WEIGHT = os.environ.get("STAGE1_WEIGHT", "/Users/rogerbqw/Downloads/毕设数据/Thesis-ZJU/SA_NER/checkpoints/best_cls_1.pt")
+from config import MODEL_PATH, MODEL_WEIGHT
 MAX_LEN = 64
 DEVICE = torch.device("mps" if torch.backends.mps.is_available() else "cpu")
 

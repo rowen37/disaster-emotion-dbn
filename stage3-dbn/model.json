@@ -1,0 +1,20 @@
+{
+  "id": "original_no_five",
+  "label": "Current four-hazard latent autoregressive model",
+  "fit_model_r": "stage3-dbn/R/fit_model.R",
+  "stan_core": "stage3-dbn/stan/dbn_core.stan",
+  "stan_moderator": "stage3-dbn/stan/dbn_moderator.stan",
+  "excluded_additions": [
+    "adjacent-grid spatial lag",
+    "posting-presence and positive-count joint model",
+    "residualized dynamic coefficients",
+    "population/GDP between-within decomposition",
+    "new context-covariate diagnostics and regularization"
+  ],
+  "default_hazards": [
+    "earthquake",
+    "landslide",
+    "debris_flow",
+    "typhoon"
+  ]
+}
