@@ -216,8 +216,11 @@ fit_hazard <- function(hazard, variant = c("baseline", "moderator"),
   draws <- fit$draws(format = "df")
   if (!is.null(output_dir)) {
     dir.create(output_dir, showWarnings = FALSE, recursive = TRUE)
-    # 存档名必须区分模型配置（斜率敏感性拟合曾覆盖基线 draws）
+    # 存档名必须区分模型配置（斜率敏感性拟合曾覆盖基线 draws；无耦合对照同理）
     cfg2 <- if (!is.null(packed$cfg$has_slope) && packed$cfg$has_slope == 1) "_slope" else ""
+    if (identical(as.integer(packed$cfg$has_coupling), 0L)) {
+      cfg2 <- paste0(cfg2, "_nocoupling")
+    }
     tag <- paste0(hazard, "_", variant, cfg2, "_w", use_weights)
     saveRDS(draws, file.path(output_dir, paste0(tag, "_draws.rds")))
   }

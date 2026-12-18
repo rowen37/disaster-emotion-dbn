@@ -7,7 +7,7 @@ phases <- list(
   context = "run_current_context_moderation.R",
   report = c("print_current_four_hazard_spatial_summary.R", "print_current_four_hazard_spatiotemporal_report.R"),
   evaluate = "evaluate_current_posterior_predictive.R",
-  figures = "make_current_four_hazard_figures.R"
+  figures = "make_figs.R"
 )
 args <- commandArgs(trailingOnly = TRUE)
 if ("--check" %in% args) {

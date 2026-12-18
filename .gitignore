@@ -44,3 +44,6 @@ renv/
 .~*
 /.quarto/
 **/*.quarto_ipynb
+
+# Local manuscript drafts (paper under review; repo publishes code only)
+*.docx
